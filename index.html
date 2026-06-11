@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1220" />
+    <meta name="color-scheme" content="dark light" />
 
     <title>PetOps · Bitch Code — dogs press buttons, agents ship the site</title>
     <meta
@@ -11,18 +12,26 @@
       content="Bitch Code is a pet-led product studio: a dog taps a red or blue button, an AI agent reads the vote, and the landing page mutates live. Build the buttons, meet the (very good) team, shop the kit."
     />
     <meta name="author" content="Waleed Ajmal" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="keywords" content="pet product studio, dog buttons, yes no buttons, AI agent, satire, scroll animation, pet tech" />
 
     <link rel="icon" type="image/png" href="/brand/petops-logo.png" />
     <link rel="apple-touch-icon" href="/brand/petops-logo.png" />
 
+    <!-- Prioritise the LCP hero frame and above-the-fold logo -->
+    <link rel="preload" as="image" href="/media/landscape-frames/frame-001.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/brand/petops-logo.png" />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PetOps · Bitch Code" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Bitch Code — dogs press buttons, agents ship the site" />
     <meta
       property="og:description"
       content="Yes / No is the entire spec. A dog votes, an agent deploys, the roadmap is now snacks. Build the buttons and meet the team."
     />
     <meta property="og:image" content="/store-assets/both-buttons.png" />
+    <meta property="og:image:alt" content="A red No button and a blue Yes button shown as a pair" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bitch Code — dogs press buttons, agents ship the site" />
@@ -31,6 +40,19 @@
       content="Yes / No is the entire spec. A dog votes, an agent deploys, the roadmap is now snacks."
     />
     <meta name="twitter:image" content="/store-assets/both-buttons.png" />
+    <meta name="twitter:image:alt" content="A red No button and a blue Yes button shown as a pair" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "PetOps · Bitch Code",
+        "description": "A pet-led product studio: a dog taps a red or blue button, an AI agent reads the vote, and the landing page mutates live.",
+        "logo": "/brand/petops-logo.png",
+        "image": "/store-assets/both-buttons.png",
+        "founder": { "@type": "Person", "name": "Waleed Ajmal" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
