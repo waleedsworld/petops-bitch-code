@@ -593,24 +593,28 @@ function getFrameSrc(index: number, frameSet: "landscape" | "portrait") {
   return `/media/${frameSet}-frames/frame-${String(index).padStart(3, "0")}.jpg`;
 }
 
-function Header({ cartCount }: { cartCount: number }) {
+function Header({ cartCount, currentPage }: { cartCount: number; currentPage: string }) {
+  const current = (page: string) => (currentPage === page ? "page" : undefined);
+
   return (
     <header className="site-header">
-      <a className="brand" href="/">
-        <img src="/brand/petops-logo.png" alt="PetOps" />
+      <a className="brand" href="/" aria-label="PetOps · Bitch Code home">
+        <img src="/brand/petops-logo.png" alt="" aria-hidden="true" />
         <span>
           <strong>PetOps</strong>
           <em>Bitch Code</em>
         </span>
       </a>
       <nav className="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/store">Store</a>
-        <a href="/team">Team</a>
-        <a href="/company">Companies</a>
-        <a href="/jobs">Jobs</a>
-        <a href="/guide">Guide</a>
-        <a href="/store#cart">Cart{cartCount > 0 ? ` · ${cartCount}` : ""}</a>
+        <a href="/" aria-current={current("home")}>Home</a>
+        <a href="/store" aria-current={current("store")}>Store</a>
+        <a href="/team" aria-current={current("team")}>Team</a>
+        <a href="/company" aria-current={current("company")}>Companies</a>
+        <a href="/jobs" aria-current={current("jobs")}>Jobs</a>
+        <a href="/guide" aria-current={current("guide")}>Guide</a>
+        <a href="/store#cart" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}>
+          Cart{cartCount > 0 ? ` · ${cartCount}` : ""}
+        </a>
       </nav>
     </header>
   );
@@ -2624,8 +2628,11 @@ export default function App() {
 
   return (
     <>
-      <Header cartCount={cartCount} />
-      {pageContent}
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <Header cartCount={cartCount} currentPage={route.page} />
+      <div id="main-content" tabIndex={-1}>
+        {pageContent}
+      </div>
       <Footer />
     </>
   );
