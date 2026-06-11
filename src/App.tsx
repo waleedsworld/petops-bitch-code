@@ -2156,6 +2156,11 @@ function formatPrice(value: number) {
   return `$${value.toFixed(0)}`;
 }
 
+// Sort modes offered by the store toolbar. "featured" preserves the authored
+// order in storeProducts; the price modes sort a shallow copy so the source
+// array is never mutated.
+type StoreSort = "featured" | "price-low" | "price-high";
+
 function StorePage({
   cart,
   onAddToCart,
@@ -2167,6 +2172,31 @@ function StorePage({
   onRemoveFromCart: (slug: string) => void;
   onClearCart: () => void;
 }) {
+  // Live client-side store search + sort. Everything runs against the local
+  // storeProducts array, so there is no network round-trip and the grid
+  // updates as the shopper types.
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<StoreSort>("featured");
+
+  const visibleProducts = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const matched = needle
+      ? storeProducts.filter((product) =>
+          [product.name, product.shortName, product.summary].some((field) =>
+            field.toLowerCase().includes(needle),
+          ),
+        )
+      : storeProducts;
+
+    if (sort === "price-low") {
+      return [...matched].sort((a, b) => a.price - b.price);
+    }
+    if (sort === "price-high") {
+      return [...matched].sort((a, b) => b.price - a.price);
+    }
+    return matched;
+  }, [query, sort]);
+
   return (
     <main className="store-page">
       <section className="store-hero">
@@ -2185,24 +2215,51 @@ function StorePage({
         ))}
       </section>
 
-      <section className="store-grid" aria-label="Store products">
-        {storeProducts.map((product) => (
-          <article className="store-card" key={product.slug}>
-            <a href={`/store/${product.slug}`}>
-              <img src={product.image} alt={product.name} />
-              <span>{product.shortName}</span>
-              <strong>{product.name}</strong>
-              <p>{product.summary}</p>
-            </a>
-            <div className="store-card__actions">
-              <span>{formatPrice(product.price)}</span>
-              <button className="nav-button" type="button" onClick={() => onAddToCart(product.slug)}>
-                Add to cart
-              </button>
-            </div>
-          </article>
-        ))}
+      <section className="store-toolbar" aria-label="Search and sort products">
+        <label className="store-search">
+          <span className="visually-hidden">Search products</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search buttons, hardware, bundles…"
+            aria-label="Search products"
+          />
+        </label>
+        <label className="store-sort">
+          <span>Sort</span>
+          <select value={sort} onChange={(event) => setSort(event.target.value as StoreSort)}>
+            <option value="featured">Featured</option>
+            <option value="price-low">Price · low to high</option>
+            <option value="price-high">Price · high to low</option>
+          </select>
+        </label>
       </section>
+
+      {visibleProducts.length === 0 ? (
+        <p className="store-empty story__text">
+          No kit matches “{query.trim()}”. Try a broader word — even the pets fail some prompts.
+        </p>
+      ) : (
+        <section className="store-grid" aria-label="Store products">
+          {visibleProducts.map((product) => (
+            <article className="store-card" key={product.slug}>
+              <a href={`/store/${product.slug}`}>
+                <img src={product.image} alt={product.name} />
+                <span>{product.shortName}</span>
+                <strong>{product.name}</strong>
+                <p>{product.summary}</p>
+              </a>
+              <div className="store-card__actions">
+                <span>{formatPrice(product.price)}</span>
+                <button className="nav-button" type="button" onClick={() => onAddToCart(product.slug)}>
+                  Add to cart
+                </button>
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
 
       <section className="source-panel">
         <div>
@@ -2309,6 +2366,15 @@ function ProductPage({
   );
 }
 
+// Promo codes recognised at checkout. Keys are matched case-insensitively;
+// each rate is a fractional discount applied to the cart subtotal. Kept as a
+// small local table so the whole flow stays client-side and offline-friendly.
+const promoCodes: Record<string, { rate: number; label: string }> = {
+  SNACKS: { rate: 0.1, label: "Snack budget — 10% off" },
+  GOODBOY: { rate: 0.15, label: "Good boy discount — 15% off" },
+  SHIPIT: { rate: 0.2, label: "Agent shipped it — 20% off" },
+};
+
 function CartPanel({
   cart,
   onAddToCart,
@@ -2327,6 +2393,39 @@ function CartPanel({
     })
     .filter((item): item is CartItem & { product: (typeof storeProducts)[number] } => item !== null);
   const subtotal = cartRows.reduce((total, item) => total + item.product.price * item.quantity, 0);
+
+  // Promo code state. The applied code persists in localStorage so a shopper's
+  // discount survives a reload, matching how the cart itself is stored.
+  const [codeInput, setCodeInput] = useState("");
+  const [appliedCode, setAppliedCode] = useState<string | null>(() => {
+    const saved = window.localStorage.getItem("bitch-code-promo");
+    return saved && promoCodes[saved] ? saved : null;
+  });
+  const [promoError, setPromoError] = useState("");
+
+  useEffect(() => {
+    if (appliedCode) {
+      window.localStorage.setItem("bitch-code-promo", appliedCode);
+    } else {
+      window.localStorage.removeItem("bitch-code-promo");
+    }
+  }, [appliedCode]);
+
+  const applyPromo = () => {
+    const normalized = codeInput.trim().toUpperCase();
+    if (!normalized) return;
+    if (promoCodes[normalized]) {
+      setAppliedCode(normalized);
+      setPromoError("");
+      setCodeInput("");
+    } else {
+      setPromoError("The pet does not recognise that code.");
+    }
+  };
+
+  const promo = appliedCode ? promoCodes[appliedCode] : null;
+  const discount = promo ? subtotal * promo.rate : 0;
+  const total = subtotal - discount;
 
   return (
     <section className="cart-panel" id="cart" aria-label="Cart">
@@ -2359,9 +2458,62 @@ function CartPanel({
               </div>
             ))}
           </div>
+
+          <div className="cart-promo">
+            {promo ? (
+              <div className="cart-promo__applied">
+                <span>
+                  <strong>{appliedCode}</strong> · {promo.label}
+                </span>
+                <button type="button" onClick={() => setAppliedCode(null)} aria-label="Remove promo code">
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <form
+                className="cart-promo__form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  applyPromo();
+                }}
+              >
+                <label className="visually-hidden" htmlFor="cart-promo-input">
+                  Promo code
+                </label>
+                <input
+                  id="cart-promo-input"
+                  type="text"
+                  value={codeInput}
+                  onChange={(event) => {
+                    setCodeInput(event.target.value);
+                    if (promoError) setPromoError("");
+                  }}
+                  placeholder="Promo code"
+                  autoComplete="off"
+                />
+                <button className="nav-button" type="submit">
+                  Apply
+                </button>
+              </form>
+            )}
+            {promoError ? <p className="cart-promo__error">{promoError}</p> : null}
+          </div>
+
+          {promo ? (
+            <div className="cart-total cart-total--muted">
+              <span>Subtotal</span>
+              <span>{formatPrice(subtotal)}</span>
+            </div>
+          ) : null}
+          {promo ? (
+            <div className="cart-total cart-total--discount">
+              <span>Discount ({Math.round(promo.rate * 100)}%)</span>
+              <span>-{formatPrice(discount)}</span>
+            </div>
+          ) : null}
           <div className="cart-total">
-            <span>Subtotal</span>
-            <strong>{formatPrice(subtotal)}</strong>
+            <span>{promo ? "Total" : "Subtotal"}</span>
+            <strong>{formatPrice(total)}</strong>
           </div>
           <div className="route-buttons">
             <button className="nav-button" type="button">
