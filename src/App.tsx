@@ -943,7 +943,7 @@ function TeamSection() {
                   key={`${groupIndex}-${member.slug}`}
                   tabIndex={groupIndex === 1 ? -1 : undefined}
                 >
-                  <img src={member.image} alt={`${member.name}, ${member.breed}`} />
+                  <img src={member.image} alt={`${member.name}, ${member.breed}`} loading="lazy" decoding="async" />
                   <span>{member.breed}</span>
                   <strong>{member.name}</strong>
                   <p>{member.role}</p>
@@ -1026,7 +1026,7 @@ function MaterialsProject() {
                 disabled={!projectStarted}
                 onClick={() => toggleMaterial(material.label)}
               >
-                <img src={material.image} alt={material.label} />
+                <img src={material.image} alt={material.label} loading="lazy" decoding="async" />
                 <span>{isAcquired ? "Acquired" : projectStarted ? "Need" : "Not started"}</span>
                 <strong>{material.label}</strong>
               </button>
@@ -1059,7 +1059,7 @@ function TeamPage() {
               href={`/team/${member.slug}`}
               key={member.slug}
             >
-              <img src={member.image} alt={`${member.name}, ${member.breed}`} />
+              <img src={member.image} alt={`${member.name}, ${member.breed}`} loading="lazy" decoding="async" />
               <span>{member.breed}</span>
               <strong>{member.name}</strong>
               <p>{member.role}</p>
@@ -1168,7 +1168,7 @@ const petJobs = [
 function CompanyLogo({ company, compact = false }: { company: PetworkCompany; compact?: boolean }) {
   return (
     <a className="side-list-item" href={`/company/${company.slug}`}>
-      <img src={company.logo} alt={`${company.name} logo`} />
+      <img src={company.logo} alt={`${company.name} logo`} loading="lazy" decoding="async" />
       <span>
         <strong>{company.name}</strong>
         {!compact && <em>{company.industry}</em>}
@@ -1224,7 +1224,7 @@ function PetworkFeedSection({ compact = false }: { compact?: boolean }) {
       <div className="scroller">
         {items.map((story) => (
           <a className="story-card" href={`/story/${story.slug}`} key={story.title}>
-            <img src={story.image} alt={story.title} />
+            <img src={story.image} alt={story.title} loading="lazy" decoding="async" />
             <span>Story post</span>
             <strong>{story.title}</strong>
             <p>{story.body}</p>
@@ -1252,7 +1252,7 @@ function JobsSection({ companySlug }: { companySlug?: CompanySlug }) {
 
           return (
             <a className="job-card" href={`/jobs/${job.slug}`} key={job.slug}>
-              <img src={job.image} alt="" aria-hidden="true" />
+              <img src={job.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
               <div>
                 <span>{job.type}</span>
                 <strong>{job.title}</strong>
@@ -1281,7 +1281,7 @@ function PostCard({ post }: { post: PetworkPost }) {
         </span>
       </div>
       <p>{post.body}</p>
-      <img className="post-card__asset" src={post.asset.src} alt={post.asset.alt} />
+      <img className="post-card__asset" src={post.asset.src} alt={post.asset.alt} loading="lazy" decoding="async" />
       <div className="post-card__meta">
         <span>{post.reactions.toLocaleString()} reactions</span>
         <span>{post.comments.length} comments</span>
@@ -1332,10 +1332,10 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
         <div className="canvas">
           <section className="profile-hero reveal">
             <div className="profile-hero__cover">
-              <img src={member.image} alt="" aria-hidden="true" />
+              <img src={member.image} alt="" aria-hidden="true" loading="lazy" decoding="async" />
             </div>
             <div className="profile-hero__body">
-              <img className="profile-hero__avatar" src={member.image} alt={`${member.name}, ${member.breed}`} />
+              <img className="profile-hero__avatar" src={member.image} alt={`${member.name}, ${member.breed}`} loading="lazy" decoding="async" />
               <div className="profile-hero__name">
                 <h1>{member.name}</h1>
                 <p>{member.role}</p>
@@ -1356,10 +1356,10 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
       <div className="canvas">
         <section className="profile-hero reveal" aria-label={`${member.name} profile`}>
           <div className="profile-hero__cover">
-            <img src={profile.backdrop} alt="" aria-hidden="true" />
+            <img src={profile.backdrop} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           </div>
           <div className="profile-hero__body">
-            <img className="profile-hero__avatar" src={member.image} alt={`${member.name}, ${member.breed}`} />
+            <img className="profile-hero__avatar" src={member.image} alt={`${member.name}, ${member.breed}`} loading="lazy" decoding="async" />
             <div className="profile-hero__name">
               <span className="overline">Open to build</span>
               <h1>{member.name}</h1>
@@ -1375,14 +1375,14 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
             <p className="profile-strip__voice">"{member.voice}"</p>
             <div className="profile-meta">
               <a href={`/company/${company.slug}`}>
-                <img src={company.logo} alt={`${company.name} logo`} />
+                <img src={company.logo} alt={`${company.name} logo`} loading="lazy" decoding="async" />
                 <span>
                   <strong>{company.name}</strong>
                   <em>{company.industry}</em>
                 </span>
               </a>
               <a href={`/company/${petworkCompanies[1].slug}`}>
-                <img src={petworkCompanies[1].logo} alt={`${petworkCompanies[1].name} logo`} />
+                <img src={petworkCompanies[1].logo} alt={`${petworkCompanies[1].name} logo`} loading="lazy" decoding="async" />
                 <span>
                   <strong>{petworkCompanies[1].name}</strong>
                   <em>Previously on the team</em>
@@ -1417,7 +1417,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
                   <a className="feature-card" href={`/team/${profile.slug}#featured-${feature.title}`} key={feature.title}>
                     <span>Post</span>
                     <strong>{feature.title}</strong>
-                    <img src={feature.asset.src} alt={feature.asset.alt} />
+                    <img src={feature.asset.src} alt={feature.asset.alt} loading="lazy" decoding="async" />
                     <em>{feature.body}</em>
                   </a>
                 ))}
@@ -1425,7 +1425,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
                   <a className="feature-card" href={`/credential/${cert.credentialId.toLowerCase()}`} key={cert.credentialId}>
                     <span>Credential</span>
                     <strong>{cert.name}</strong>
-                    <img src={cert.image} alt={cert.name} />
+                    <img src={cert.image} alt={cert.name} loading="lazy" decoding="async" />
                     <em>{cert.issuer}</em>
                   </a>
                 ))}
@@ -1433,7 +1433,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
                   <a className="feature-card" href={`/project/${slugify(project.name)}`} key={project.name}>
                     <span>Project</span>
                     <strong>{project.name}</strong>
-                    <img src={project.asset} alt={project.name} />
+                    <img src={project.asset} alt={project.name} loading="lazy" decoding="async" />
                     <em>{project.description}</em>
                   </a>
                 ))}
@@ -1475,7 +1475,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
                   return (
                     <article className="row" key={`${job.title}-${job.company}`}>
                       {jobCompany ? (
-                        <img src={jobCompany.logo} alt={`${jobCompany.name} logo`} />
+                        <img src={jobCompany.logo} alt={`${jobCompany.name} logo`} loading="lazy" decoding="async" />
                       ) : (
                         <div className="glyph">{job.company.slice(0, 1)}</div>
                       )}
@@ -1527,7 +1527,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
               <div className="row-list">
                 {profile.certifications.map((cert) => (
                   <a className="row" href={`/credential/${cert.credentialId.toLowerCase()}`} key={cert.credentialId}>
-                    <img src={cert.image} alt={cert.name} />
+                    <img src={cert.image} alt={cert.name} loading="lazy" decoding="async" />
                     <div>
                       <h3>{cert.name}</h3>
                       <p>{cert.issuer}</p>
@@ -1542,7 +1542,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
               <div className="row-list">
                 {profile.projects.map((project) => (
                   <a className="row" href={`/project/${slugify(project.name)}`} key={project.name}>
-                    <img src={project.asset} alt={project.name} />
+                    <img src={project.asset} alt={project.name} loading="lazy" decoding="async" />
                     <div>
                       <h3>{project.name}</h3>
                       <p>Associated with {getCompanyBySlug(project.companySlug)?.name}</p>
@@ -1572,7 +1572,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
                   return (
                     <article className="row" key={rec.fromName}>
                       {recommender ? (
-                        <img src={recommender.image} alt={rec.fromName} />
+                        <img src={recommender.image} alt={rec.fromName} loading="lazy" decoding="async" />
                       ) : (
                         <div className="glyph">{rec.fromName.slice(0, 1)}</div>
                       )}
@@ -1630,7 +1630,7 @@ function DogProfilePage({ member }: { member: (typeof teamMembers)[number] }) {
                   .slice(0, 4)
                   .map((item) => (
                     <a className="side-list-item" href={`/team/${item.slug}`} key={item.slug}>
-                      <img src={item.image} alt={item.name} />
+                      <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                       <span>
                         <strong>{item.name}</strong>
                         <em>{item.role}</em>
@@ -1686,9 +1686,9 @@ function CompaniesPage() {
                 href={`/company/${company.slug}`}
                 key={company.slug}
               >
-                <img src={company.coverImage} alt="" aria-hidden="true" />
+                <img src={company.coverImage} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 <div>
-                  <img src={company.logo} alt={`${company.name} logo`} />
+                  <img src={company.logo} alt={`${company.name} logo`} loading="lazy" decoding="async" />
                   <span>{company.industry}</span>
                   <strong>{company.name}</strong>
                   <p>{company.tagline}</p>
@@ -1717,7 +1717,7 @@ function CompanyPage({ company }: { company: PetworkCompany }) {
       <div className="canvas">
         <section className="profile-hero reveal" aria-label={`${company.name} profile`}>
           <div className="profile-hero__cover">
-            <img src={company.coverImage} alt={`${company.name} office`} />
+            <img src={company.coverImage} alt={`${company.name} office`} loading="lazy" decoding="async" />
           </div>
           <div className="profile-hero__body">
             <img
@@ -1742,7 +1742,7 @@ function CompanyPage({ company }: { company: PetworkCompany }) {
               <p className="profile-strip__voice">"Reports get read here. Politely. Eventually."</p>
               <div className="profile-meta">
                 <a href={`/team/${ceo.slug}`}>
-                  <img src={getMemberBySlug(ceo.slug)?.image} alt={ceo.name} />
+                  <img src={getMemberBySlug(ceo.slug)?.image} alt={ceo.name} loading="lazy" decoding="async" />
                   <span>
                     <strong>{ceo.name}</strong>
                     <em>Senior pet employee</em>
@@ -1860,7 +1860,7 @@ function PostDetailPage({ post }: { post: PetworkPost }) {
             </div>
           </div>
           <p className="post-detail-body">{post.body}</p>
-          <img className="post-detail-image" src={post.asset.src} alt={post.asset.alt} />
+          <img className="post-detail-image" src={post.asset.src} alt={post.asset.alt} loading="lazy" decoding="async" />
           <div className="post-detail-stats">
             <span>{post.reactions.toLocaleString()} reactions</span>
             <span>{post.comments.length} comments</span>
@@ -1881,7 +1881,7 @@ function PostDetailPage({ post }: { post: PetworkPost }) {
               return (
                 <article className="row" key={comment.id}>
                   {commenter ? (
-                    <img src={commenter.image} alt={commenter.name} />
+                    <img src={commenter.image} alt={commenter.name} loading="lazy" decoding="async" />
                   ) : (
                     <div className="glyph">·</div>
                   )}
@@ -1926,7 +1926,7 @@ function StoryDetailPage({ story }: { story: (typeof ecosystemStories)[number] }
             </div>
           </div>
           <p className="post-detail-body">{story.title}. {story.body}</p>
-          <img className="post-detail-image" src={story.image} alt={story.title} />
+          <img className="post-detail-image" src={story.image} alt={story.title} loading="lazy" decoding="async" />
           <div className="post-detail-stats">
             <span>1,248 reactions</span>
             <span>42 comments</span>
@@ -1959,7 +1959,7 @@ function StoryDetailPage({ story }: { story: (typeof ecosystemStories)[number] }
           <div className="scroller">
             {relatedStories.map((item) => (
               <a className="story-card" href={`/story/${item.slug}`} key={item.slug}>
-                <img src={item.image} alt={item.title} />
+                <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
                 <span>Story post</span>
                 <strong>{item.title}</strong>
                 <p>{item.body}</p>
@@ -2007,7 +2007,7 @@ function JobDetailPage({ job }: { job: (typeof petJobs)[number] }) {
         <a className="back-link reveal" href="/jobs">Back to jobs</a>
 
         <section className="job-detail-card reveal">
-          <img className="post-detail-image" src={job.image} alt={job.title} />
+          <img className="post-detail-image" src={job.image} alt={job.title} loading="lazy" decoding="async" />
           <div className="job-detail-copy">
             <span>{job.type}</span>
             <h1>{job.title}</h1>
@@ -2067,7 +2067,7 @@ function CredentialDetailPage({ item }: { item: NonNullable<ReturnType<typeof ge
         </a>
 
         <section className="job-detail-card reveal">
-          <img className="post-detail-image credential-image" src={credential.image} alt={credential.name} />
+          <img className="post-detail-image credential-image" src={credential.image} alt={credential.name} loading="lazy" decoding="async" />
           <div className="job-detail-copy">
             <span>Credential</span>
             <h1>{credential.name}</h1>
@@ -2104,7 +2104,7 @@ function ProjectDetailPage({ item }: { item: NonNullable<ReturnType<typeof getPr
         </a>
 
         <section className="job-detail-card reveal">
-          <img className="post-detail-image" src={project.asset} alt={project.name} />
+          <img className="post-detail-image" src={project.asset} alt={project.name} loading="lazy" decoding="async" />
           <div className="job-detail-copy">
             <span>Project</span>
             <h1>{project.name}</h1>
@@ -2176,7 +2176,7 @@ function StorePage({
             Buy the pet buttons, buy the computing unit, grab the complete bundle, or source the parts yourself.
           </p>
         </div>
-        <img src="/store-assets/both-buttons.png" alt="Red and blue pet buttons shown as a pair" />
+        <img src="/store-assets/both-buttons.png" alt="Red and blue pet buttons shown as a pair" loading="lazy" decoding="async" />
       </section>
 
       <section className="buy-paths" aria-label="Buying options">
@@ -2189,7 +2189,7 @@ function StorePage({
         {storeProducts.map((product) => (
           <article className="store-card" key={product.slug}>
             <a href={`/store/${product.slug}`}>
-              <img src={product.image} alt={product.name} />
+              <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
               <span>{product.shortName}</span>
               <strong>{product.name}</strong>
               <p>{product.summary}</p>
@@ -2245,10 +2245,10 @@ function ProductPage({
     <main className="product-page">
       <section className="product-detail">
         <div className="product-gallery">
-          <img className="product-gallery__main" src={product.gallery[0]} alt={product.name} />
+          <img className="product-gallery__main" src={product.gallery[0]} alt={product.name} loading="lazy" decoding="async" />
           <div>
             {product.gallery.map((image) => (
-              <img src={image} alt={`${product.name} product view`} key={image} />
+              <img src={image} alt={`${product.name} product view`} key={image} loading="lazy" decoding="async" />
             ))}
           </div>
         </div>
@@ -2294,7 +2294,7 @@ function ProductPage({
           {relatedProducts.map((item) => (
             <article className="store-card" key={item.slug}>
               <a href={`/store/${item.slug}`}>
-                <img src={item.image} alt={item.name} />
+                <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                 <span>{item.shortName}</span>
                 <strong>{item.name}</strong>
                 <p>{item.summary}</p>
@@ -2341,7 +2341,7 @@ function CartPanel({
           <div className="cart-rows">
             {cartRows.map((item) => (
               <div className="cart-row" key={item.slug}>
-                <img src={item.product.image} alt={item.product.name} />
+                <img src={item.product.image} alt={item.product.name} loading="lazy" decoding="async" />
                 <div>
                   <strong>{item.product.name}</strong>
                   <span>
@@ -2414,7 +2414,7 @@ function GuidePage() {
         {tutorialSteps.map((step) => (
           <article className="tutorial-step" id={step.id} key={step.id}>
             <figure>
-              <img src={step.image} alt={step.alt} />
+              <img src={step.image} alt={step.alt} loading="lazy" decoding="async" />
               <figcaption>{step.caption}</figcaption>
             </figure>
             <div className="tutorial-step__copy">
