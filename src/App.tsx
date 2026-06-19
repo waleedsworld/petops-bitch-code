@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { track, useExperiment } from "./ab";
 import {
   getCompanyBySlug,
   getCompanyEmployees,
@@ -855,7 +856,16 @@ function ScrollHero() {
   );
 }
 
+const HERO_CTA_COPY = {
+  build: "Build the buttons",
+  start: "Start with your dog",
+} as const;
+
 function HomePage() {
+  const heroCta = useExperiment("home_hero_cta", {
+    variants: ["build", "start"],
+  });
+
   return (
     <main>
       <ScrollHero />
@@ -868,7 +878,13 @@ function HomePage() {
             A meme project where your dog or cat clicks Yes and No buttons, then an AI agent builds a landing page from that opinion.
           </p>
           <div className="route-buttons">
-            <a className="nav-button nav-button--primary" href="/guide">Build the buttons</a>
+            <a
+              className="nav-button nav-button--primary"
+              href="/guide"
+              onClick={() => heroCta.track("cta_click", { cta: "hero_primary" })}
+            >
+              {HERO_CTA_COPY[heroCta.variant]}
+            </a>
             <a className="nav-button" href="/store">See the kit</a>
           </div>
         </div>
@@ -2552,6 +2568,7 @@ export default function App() {
   }, [cart]);
 
   const addToCart = (slug: string) => {
+    track("add_to_cart", { slug });
     setCart((current) => {
       const existing = current.find((item) => item.slug === slug);
 

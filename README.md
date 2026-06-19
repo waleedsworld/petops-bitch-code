@@ -91,6 +91,7 @@ petops-bitch-code/
 ├── src/
 │   ├── main.tsx          # React root
 │   ├── App.tsx           # every page, the router, cart logic, scroll hero
+│   ├── ab.ts             # dependency-free A/B assignment + event hook
 │   ├── petworkData.ts    # the "company" data model: dogs, jobs, posts, products
 │   └── styles.css        # the whole design system, in one hand-tuned file
 ├── public/               # images, logos, the 85-frame scroll sequences, brand
@@ -99,6 +100,24 @@ petops-bitch-code/
 ```
 
 Routing is deliberately dependency-free: `App.tsx` reads `window.location.pathname`, so there's no router library to learn — just anchors and a `useMemo`.
+
+---
+
+## 🧫 Experiments (`src/ab.ts`)
+
+A tiny, dependency-free A/B harness ships in `src/ab.ts` — no SDK, no network calls, nothing to configure to run locally.
+
+- **Sticky assignment.** `getVariant(id, { variants })` buckets a visitor deterministically (FNV-1a hash of a stored anonymous id) and remembers the choice in `localStorage`, so nobody flips variants mid-visit. Weighted splits are supported.
+- **One-line React usage.** `useExperiment("home_hero_cta", { variants: ["build", "start"] })` returns the variant plus a scoped `track()` and fires a single `exposure` event automatically. The home hero's primary CTA copy is wired to it as a live example.
+- **A decoupled event hook.** `track(name, props)` fans out to `onAbEvent(...)` subscribers, keeps a capped local buffer (`getBufferedEvents()`), and dispatches a `ab:event` DOM `CustomEvent` — so a real analytics sink can be attached later without the app depending on one.
+
+```ts
+import { useExperiment } from "./ab";
+
+const cta = useExperiment("home_hero_cta", { variants: ["build", "start"] });
+// cta.variant → "build" | "start"
+// cta.track("cta_click", { cta: "hero_primary" })
+```
 
 ---
 
