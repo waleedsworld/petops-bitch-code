@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { clamp, formatPrice, getFrameSrc, mix, slugify } from "./lib/format";
 import {
   getCompanyBySlug,
   getCompanyEmployees,
@@ -580,18 +581,6 @@ const socialLinks = [
     icon: "reddit",
   },
 ];
-
-function clamp(value: number, min = 0, max = 1) {
-  return Math.min(Math.max(value, min), max);
-}
-
-function mix(start: number, end: number, progress: number) {
-  return start + (end - start) * progress;
-}
-
-function getFrameSrc(index: number, frameSet: "landscape" | "portrait") {
-  return `/media/${frameSet}-frames/frame-${String(index).padStart(3, "0")}.jpg`;
-}
 
 function Header({ cartCount }: { cartCount: number }) {
   return (
@@ -1187,10 +1176,6 @@ function getStoryBySlug(slug: string) {
 
 function getJobBySlug(slug: string) {
   return petJobs.find((job) => job.slug === slug);
-}
-
-function slugify(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 function getCredentialById(id: string) {
@@ -2151,10 +2136,6 @@ type CartItem = {
   slug: string;
   quantity: number;
 };
-
-function formatPrice(value: number) {
-  return `$${value.toFixed(0)}`;
-}
 
 function StorePage({
   cart,
