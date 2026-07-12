@@ -12,7 +12,7 @@
   -webkit-font-smoothing: antialiased;
   --ink: #101827;
   --ink-soft: rgba(16, 24, 39, 0.74);
-  --ink-muted: rgba(16, 24, 39, 0.56);
+  --ink-muted: rgba(16, 24, 39, 0.64);
   --ink-faint: rgba(16, 24, 39, 0.12);
   --paper: #ffffff;
   --bone: #f8fafc;
@@ -52,6 +52,49 @@ img { display: block; max-width: 100%; }
 button { font-family: inherit; }
 
 /* ----------------------------------------------------------------
+   Accessibility: keyboard focus + skip link
+---------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+.material-card__toggle:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Keep focus rings readable on dark surfaces */
+.site-footer a:focus-visible,
+.team-section a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+#main-content { scroll-margin-top: 84px; }
+#main-content:focus { outline: none; }
+
+/* ----------------------------------------------------------------
    Reveal animation
 ---------------------------------------------------------------- */
 .reveal {
@@ -80,7 +123,14 @@ button { font-family: inherit; }
 .stagger.is-in > *:nth-child(6) { transition-delay: 380ms; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ticker__track,
+  .team-marquee__track,
+  .logo-marquee__track {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* ----------------------------------------------------------------
@@ -158,7 +208,10 @@ button { font-family: inherit; }
 }
 
 .site-nav a:hover { color: var(--ink); }
-.site-nav a:hover::after {
+.site-nav a[aria-current="page"] { color: var(--ink); }
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after,
+.site-nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
   inset: auto 0 -2px 0;
