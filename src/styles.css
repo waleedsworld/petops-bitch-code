@@ -2447,6 +2447,7 @@ button { font-family: inherit; }
 
   .canvas-page { padding-top: 104px; }
   .plain-page { padding-top: 104px; }
+  .team-directory { padding-top: 108px; }
   .store-page,
   .product-page { gap: 36px; padding-top: 108px; }
 
